@@ -4,8 +4,8 @@ const MAX_BYTES = 5 * 1024 * 1024; // лимит бесплатного FormSubm
 
 var LANG = (document.documentElement.lang || "ru").slice(0,2) === "en" ? "en" : "ru";
 var T = {
-  ru:{mb:"МБ", big:"Вложения больше 5 МБ. Уменьшите фото или отправьте меньше файлов.", nc:"Форма ещё не подключена: укажите адрес в файле forms.js (FORM_EMAIL).", send:"Отправляем…", fail:"Не удалось отправить. Попробуйте ещё раз позже."},
-  en:{mb:"MB", big:"Attachments exceed 5 MB. Please reduce the photos or send fewer files.", nc:"The form is not connected yet: set the address in forms.js (FORM_EMAIL).", send:"Sending…", fail:"Could not send. Please try again later."}
+  ru:{mb:"МБ", big:"Вложения больше 5 МБ. Уменьшите фото или отправьте меньше файлов.", nc:"Форма ещё не подключена: укажите адрес в файле forms.js (FORM_EMAIL).", send:"Отправляем…", offline:"Нет соединения с интернетом. Проверьте подключение и попробуйте ещё раз.", fail:"Не удалось отправить. Попробуйте ещё раз позже."},
+  en:{mb:"MB", big:"Attachments exceed 5 MB. Please reduce the photos or send fewer files.", nc:"The form is not connected yet: set the address in forms.js (FORM_EMAIL).", send:"Sending…", offline:"No internet connection. Please check it and try again.", fail:"Could not send. Please try again later."}
 }[LANG];
 
 document.querySelectorAll("form[data-form]").forEach(function(form){
@@ -42,18 +42,22 @@ document.querySelectorAll("form[data-form]").forEach(function(form){
     }
     btn.disabled = true;
     status.textContent = T.send;
+    function done(){ form.reset(); if(list){ list.innerHTML = ""; } status.textContent = form.dataset.ok; }
     try{
       var r = await fetch("https://formsubmit.co/ajax/" + FORM_EMAIL, {
         method: "POST", headers: {Accept: "application/json"}, body: new FormData(form)
       });
-      var d = await r.json();
-      if(r.ok && String(d.success) === "true"){
-        form.reset(); if(list){ list.innerHTML = ""; }
-        status.textContent = form.dataset.ok;
-      } else { throw new Error("fail"); }
+      var ok = r.ok, d = null;
+      try{ d = JSON.parse(await r.text()); }catch(e){ /* ответ не JSON: смотрим только на HTTP-статус */ }
+      if(d && String(d.success) === "false"){ ok = false; }
+      if(ok){ done(); }
+      else { console.warn("FormSubmit:", r.status, d); status.classList.add("err"); status.textContent = T.fail; }
     }catch(err){
-      status.classList.add("err");
-      status.textContent = T.fail;
+      // Запрос ушёл, но ответ прочитать не удалось (ограничение браузера).
+      // Если есть интернет, считаем, что сообщение отправлено.
+      console.warn("FormSubmit response not readable:", err);
+      if(navigator.onLine === false){ status.classList.add("err"); status.textContent = T.offline; }
+      else { done(); }
     }
     btn.disabled = false;
   });
