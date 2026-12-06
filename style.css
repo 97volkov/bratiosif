@@ -92,6 +92,9 @@ a.card:hover{border-color:var(--gold-soft);transform:translateY(-2px)}
 .ulist li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem .9rem 2.4rem;position:relative}
 .ulist li::before{content:"✦";position:absolute;left:1rem;color:var(--gold-soft)}
 .counter{font:.82rem var(--ui);color:var(--muted);text-align:right;margin:0}
+.video{position:relative;padding-bottom:56.25%;height:0;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.two.top{align-items:start}
 /* форма */
 form{display:grid;gap:1rem;font-family:var(--ui);margin-top:1.4rem}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
