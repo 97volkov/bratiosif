@@ -4,8 +4,8 @@ const MAX_BYTES = 5 * 1024 * 1024; // лимит бесплатного FormSubm
 
 var LANG = (document.documentElement.lang || "ru").slice(0,2) === "en" ? "en" : "ru";
 var T = {
-  ru:{mb:"МБ", big:"Вложения больше 5 МБ. Уменьшите фото или отправьте меньше файлов.", nc:"Форма ещё не подключена: укажите адрес в файле forms.js (FORM_EMAIL).", send:"Отправляем…", offline:"Нет соединения с интернетом. Проверьте подключение и попробуйте ещё раз.", fail:"Не удалось отправить. Попробуйте ещё раз позже."},
-  en:{mb:"MB", big:"Attachments exceed 5 MB. Please reduce the photos or send fewer files.", nc:"The form is not connected yet: set the address in forms.js (FORM_EMAIL).", send:"Sending…", offline:"No internet connection. Please check it and try again.", fail:"Could not send. Please try again later."}
+  ru:{thanks:"Спасибо!", again:"Отправить ещё одно сообщение", mb:"МБ", big:"Вложения больше 5 МБ. Уменьшите фото или отправьте меньше файлов.", nc:"Форма ещё не подключена: укажите адрес в файле forms.js (FORM_EMAIL).", send:"Отправляем…", offline:"Нет соединения с интернетом. Проверьте подключение и попробуйте ещё раз.", fail:"Не удалось отправить. Попробуйте ещё раз позже."},
+  en:{thanks:"Thank you!", again:"Send another message", mb:"MB", big:"Attachments exceed 5 MB. Please reduce the photos or send fewer files.", nc:"The form is not connected yet: set the address in forms.js (FORM_EMAIL).", send:"Sending…", offline:"No internet connection. Please check it and try again.", fail:"Could not send. Please try again later."}
 }[LANG];
 
 document.querySelectorAll("form[data-form]").forEach(function(form){
@@ -42,11 +42,36 @@ document.querySelectorAll("form[data-form]").forEach(function(form){
     }
     btn.disabled = true;
     status.textContent = T.send;
-    function done(){ form.reset(); if(list){ list.innerHTML = ""; } status.textContent = form.dataset.ok; }
+    function done(){
+      form.reset(); if(list){ list.innerHTML = ""; }
+      status.textContent = "";
+      var box = document.createElement("div");
+      box.className = "success"; box.setAttribute("role","status"); box.tabIndex = -1;
+      box.innerHTML = '<div class="tick" aria-hidden="true">\u2713</div><h3></h3><p></p><button type="button" class="btn"></button>';
+      box.querySelector("h3").textContent = T.thanks;
+      box.querySelector("p").textContent = form.dataset.ok;
+      box.querySelector("button").textContent = T.again;
+      box.querySelector("button").addEventListener("click", function(){
+        box.remove(); form.style.display = "";
+        var first = form.querySelector("input:not([type=hidden]):not(.hp),textarea,select"); if(first){ first.focus(); }
+      });
+      form.style.display = "none";
+      form.insertAdjacentElement("afterend", box);
+      box.scrollIntoView({behavior:"smooth", block:"center"}); box.focus({preventScroll:true});
+    }
     try{
-      var r = await fetch("https://formsubmit.co/ajax/" + FORM_EMAIL, {
+      var req = fetch("https://formsubmit.co/ajax/" + FORM_EMAIL, {
         method: "POST", headers: {Accept: "application/json"}, body: new FormData(form)
       });
+      // Сервис иногда не отвечает, хотя письмо уже ушло. Ждём ответ не дольше 12 секунд.
+      var wait = new Promise(function(resolve){ setTimeout(function(){ resolve("timeout"); }, 12000); });
+      var r = await Promise.race([req, wait]);
+      if(r === "timeout"){
+        req.catch(function(){});
+        if(navigator.onLine === false){ status.classList.add("err"); status.textContent = T.offline; }
+        else { done(); }
+        btn.disabled = false; return;
+      }
       var ok = r.ok, d = null;
       try{ d = JSON.parse(await r.text()); }catch(e){ /* ответ не JSON: смотрим только на HTTP-статус */ }
       if(d && String(d.success) === "false"){ ok = false; }
