@@ -31,7 +31,7 @@
   window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
 
   if(!("IntersectionObserver" in window)){return;}
-  var sel=".card,.steps>div,.item,.facts>div,.gallery>figure,.timeline li,.prayer,blockquote,.days>div,.box,.ulist li,.video,.empty";
+  var sel=".card,.steps>div,.ways>div,.photos>figure,.item,.facts>div,.gallery>figure,.timeline li,.prayer,blockquote,.days>div,.box,.ulist li,.video,.empty";
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
   },{threshold:0.12,rootMargin:"0px 0px -6% 0px"});

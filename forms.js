@@ -1,5 +1,6 @@
 // Адрес, на который приходят письма из форм. Когда заведёте отдельную почту, замените здесь.
 const FORM_EMAIL = "97volkov@gmail.com";
+const FORM_CC = "brotherjosephmunozcortes@gmail.com"; // копия письма на вторую почту
 const MAX_BYTES = 5 * 1024 * 1024; // лимит бесплатного FormSubmit на вложения
 
 var LANG = (document.documentElement.lang || "ru").slice(0,2) === "en" ? "en" : "ru";
@@ -61,7 +62,7 @@ document.querySelectorAll("form[data-form]").forEach(function(form){
     }
     try{
       var req = fetch("https://formsubmit.co/ajax/" + FORM_EMAIL, {
-        method: "POST", headers: {Accept: "application/json"}, body: new FormData(form)
+        method: "POST", headers: {Accept: "application/json"}, body: (function(){ var fd = new FormData(form); if(FORM_CC){ fd.append("_cc", FORM_CC); } return fd; })()
       });
       // Сервис иногда не отвечает, хотя письмо уже ушло. Ждём ответ не дольше 12 секунд.
       var wait = new Promise(function(resolve){ setTimeout(function(){ resolve("timeout"); }, 12000); });

@@ -9,9 +9,10 @@
 <meta property="og:title" content="Почитание — брат Иосиф Муньос-Кортес">
 <meta property="og:description" content="Молитвенная память и храм в Орске.">
 <meta property="og:image" content="https://brotherjose.com/img/joseph.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -56,13 +57,11 @@
   <p class="kicker">Слово архиерея</p>
   <h2>Архиепископ Михаил (Донсков) о брате Иосифе</h2>
   <p style="max-width:44rem">Слово архиепископа Михаила «Иверская Монреальская Икона Божьей Матери и Её Хранитель Иосиф Муньос».</p>
-  <div class="two top" style="margin-top:1.4rem">
-    <div>
+  <div style="margin-top:1.6rem">
       <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/nSrChTHEwHQ" title="Архиепископ Михаил Донсков. Иверская Монреальская Икона Божьей Матери и Её Хранитель Иосиф Муньос" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       <p style="margin-top:1rem"><a class="btn" href="https://www.youtube.com/watch?v=nSrChTHEwHQ" target="_blank" rel="noopener">Смотреть на YouTube</a></p>
-    </div>
-    <figure class="gallery" style="margin:0;display:block"><div style="background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="img/sermon.jpg" alt="Фото во время слова: священнослужители у иконы" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%" loading="lazy"><div style="padding:.7rem 1rem;font:.88rem var(--ui);color:var(--muted)">Фото во время слова</div></div></figure>
   </div>
+  <figure class="framed sermon"><img src="img/sermon.jpg" alt="Фото во время слова: священнослужители у иконы" loading="lazy"><figcaption>Фото во время слова</figcaption></figure>
     <p class="note" style="margin-top:1.6rem">Архиепископ Михаил (Донсков) с 1996 года епископ Русской Зарубежной Церкви; в то время он был епископом Торонтским, викарием по управлению Монреальской и Канадской епархией, и служил в соборе Монреаля. В Монреале он регулярно общался с братом Иосифом, исповедовал и причащал его.</p>
   <div class="speech">
     <h3>Текст слова</h3>
@@ -88,12 +87,12 @@
 </div></section>
 </main>
 <footer><div class="wide">
-  <p class="name">Брат Иосиф Муньос-Кортес</p>
-  <p>Мемориальный и информационный проект о жизни хранителя Иверской Монреальской иконы Божией Матери и о подготовке к его прославлению.</p>
-  <p>Сайт не является официальным ресурсом Церкви. Решение о прославлении принимает только священноначалие. Публикация свидетельства не означает церковного признания чуда.</p>
-  <p>Связаться с проектом: <a href="tel:+79645063669">+7 964 506-36-69</a></p>
-  <!-- Позже добавить отдельную почту проекта -->
-  <p>© 2026 Проект памяти брата Иосифа Муньоса-Кортеса</p>
+  <span class="orn" aria-hidden="true"></span>
+  <div class="cols">
+    <div><p class="name">Брат Иосиф Муньос-Кортес</p><p>Мемориальный и информационный проект о жизни хранителя Иверской Монреальской иконы Божией Матери и о подготовке к его прославлению.</p><p>Сайт не является официальным ресурсом Церкви. Решение о прославлении принимает только священноначалие. Публикация свидетельства не означает церковного признания чуда.</p></div>
+    <div><p>Связаться с проектом:<br><a href="tel:+79645063669">+7 964 506-36-69</a><br><a href="mailto:brotherjosephmunozcortes@gmail.com">brotherjosephmunozcortes@gmail.com</a></p><p><a href="testimonies.html#form">Поделиться свидетельством</a><br><a href="memories.html">Оставить воспоминание</a></p></div>
+  </div>
+  <p class="copy">© 2026 Проект памяти брата Иосифа Муньоса-Кортеса</p>
 </div></footer>
 <script src="forms.js"></script>
 <script src="site.js"></script>
